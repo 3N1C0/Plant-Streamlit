@@ -1,0 +1,8 @@
+plantvillage/
+data/
+*.zip
+*.npz
+data/
+
+# dashboard: trained weights are made by dashboard/train_models.py
+dashboard/models/
