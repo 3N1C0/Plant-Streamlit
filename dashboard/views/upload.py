@@ -6,7 +6,7 @@ import torch
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import GREEN, load_results, hero, pretty_name, get_models  # noqa: E402
+from common import GREEN, require_results, hero, pretty_name, get_models  # noqa: E402
 from model_defs import MODEL_LABELS, class_names, models_ready, preprocess  # noqa: E402
 
 hero(
@@ -22,8 +22,8 @@ if not models_ready():
     st.code("python dashboard/train_models.py", language="bash")
     st.stop()
 
+results = require_results()
 names = class_names()
-results = load_results()
 models = get_models()
 
 left, right = st.columns([1, 1.3], gap="large")

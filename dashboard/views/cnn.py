@@ -5,9 +5,9 @@ import plotly.graph_objects as go
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import GREEN, GREEN_MID, GREEN_DARK, load_results, hero  # noqa: E402
+from common import GREEN, GREEN_MID, GREEN_DARK, require_results, hero  # noqa: E402
 
-R = load_results()
+R = require_results()
 
 hero(
     "Convolutional Neural Network (CNN)",

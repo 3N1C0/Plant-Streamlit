@@ -52,10 +52,29 @@ def hero(title, subtitle):
     )
 
 
+RESULTS_PATH = HERE / "data" / "notebook_results.json"
+
+
 @st.cache_data
 def load_results():
-    with open(HERE / "data" / "notebook_results.json") as f:
+    with open(RESULTS_PATH) as f:
         return json.load(f)
+
+
+def require_results():
+    """Return the notebook results, or explain what is missing on the page and stop it.
+
+    The file holds the numbers the notebook saved (charts, test scores, class names). It must be
+    committed to dashboard/data/, because the deployed app cannot see anything that is not in git.
+    """
+    if not RESULTS_PATH.exists():
+        st.error(
+            "The dashboard is missing `dashboard/data/notebook_results.json`. It holds the numbers "
+            "saved by the notebook (charts, test scores, class names). Add that file to the repository "
+            "and reload the page."
+        )
+        st.stop()
+    return load_results()
 
 
 def pretty_name(raw):
