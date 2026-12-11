@@ -7,7 +7,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import GREEN, require_results, hero, pretty_name, get_models  # noqa: E402
-from model_defs import MODEL_LABELS, class_names, models_ready, preprocess  # noqa: E402
+from model_defs import MODEL_DIR, MODEL_LABELS, class_names, models_ready, preprocess  # noqa: E402
 
 hero(
     "Upload a leaf photo",
@@ -83,6 +83,7 @@ with right:
         st.markdown(f"**Real condition:** {pretty_name(true_label)}")
 
     st.subheader("Model scores on the held-out test set")
+    st.caption("These scores are from the notebook run (the numbers on the other pages).")
     test_scores = {
         "MLP": results["mlp"]["test_accuracy"],
         "CNN with dropout": results["cnn_dropout"]["test_accuracy"],
@@ -91,6 +92,18 @@ with right:
     m1.metric("MLP test accuracy", f"{test_scores['MLP']:.1%}")
     m2.metric("CNN + dropout test accuracy", f"{test_scores['CNN with dropout']:.1%}")
     m3.metric("Guess-the-most-common baseline", f"{results['dataset']['baseline_accuracy_test']:.1%}")
+
+    summary_path = MODEL_DIR / "training_summary.json"
+    if summary_path.exists():
+        import json
+
+        with open(summary_path) as f:
+            retrained = json.load(f)
+        st.caption(
+            "The weights used for the predictions above were retrained with `dashboard/train_models.py` "
+            f"and score a little lower on the same test set: MLP {retrained['mlp']['test_accuracy']:.1%}, "
+            f"CNN + dropout {retrained['cnn_dropout']['test_accuracy']:.1%}."
+        )
 
     with st.expander("How to read this"):
         st.write(
