@@ -5,6 +5,4 @@ plantvillage/
 
 # the repo-root data/ folder holds the .npz dataset; dashboard/data/ (notebook_results.json) IS committed
 
-# dashboard: trained weights are made by dashboard/train_models.py
-dashboard/models/
 __pycache__/

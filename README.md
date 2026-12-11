@@ -6,7 +6,7 @@ Machine Learning Final Project
 The dashboard explains the project in four pages: **Upload & Predict**, **CNN Models**, **MLP Model**, and **Project Overview**.
 
 1. Run `ImagePreprocessing.ipynb` once. It creates `data/project_train.npz` and `data/project_test.npz`.
-2. Train and save the three models (weights go to `dashboard/models/`, which is not committed):
+2. Train and save the three models (weights go to `dashboard/models/`; the committed copies are the ones the app uses, so only re-run this if you retrain):
 
    ```bash
    python dashboard/train_models.py
